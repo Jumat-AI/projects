@@ -1,0 +1,44 @@
+services:
+  yii2-micro:
+    container_name: jumat-ai-yii2-micro
+    build:
+      context: .
+      args:
+        REPO_URL: "https://github.com/hoaaah/yii2-micro.git"
+        # Hash commit lengkap (40 karakter), harus sama dengan commit_sha di project.json
+        COMMIT_SHA: "3e8408cb403c7835eb2572faa0d5a018c580ac6e"
+    restart: unless-stopped
+
+    expose:
+      - "8080"
+
+    networks:
+      - traefik-net
+
+    # Database SQLite disimpan di named volume agar tidak hilang saat rebuild/redeploy
+    volumes:
+      - yii2-micro-data:/var/www/data
+
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 512M
+
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=jumat-ai-web"
+      - "traefik.http.routers.yii2-micro.rule=Host(`projects.jumat.ai.id`) && PathPrefix(`/yii2-micro`)"
+      - "traefik.http.routers.yii2-micro.entrypoints=websecure"
+      - "traefik.http.routers.yii2-micro.tls=true"
+      - "traefik.http.middlewares.yii2-micro-strip.stripprefix.prefixes=/yii2-micro"
+      - "traefik.http.routers.yii2-micro.middlewares=yii2-micro-strip"
+      - "traefik.http.services.yii2-micro.loadbalancer.server.port=8080"
+
+volumes:
+  yii2-micro-data:
+
+networks:
+  traefik-net:
+    name: jumat-ai-web
+    external: true

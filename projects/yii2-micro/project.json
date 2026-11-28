@@ -1,0 +1,26 @@
+{
+  "slug": "yii2-micro",
+  "title": "Yii2 Micro",
+  "description": "Contoh aplikasi Yii2 sebagai microframework: halaman Hello World dan REST API post berbasis SQLite.",
+  "repo_url": "https://github.com/hoaaah/yii2-micro",
+  "commit_sha": "3e8408cb403c7835eb2572faa0d5a018c580ac6e",
+  "internal_port": 8080,
+  "author": {
+    "name": "Arief Wijaya",
+    "github": "hoaaah",
+    "avatar": "https://github.com/hoaaah.png"
+  },
+  "tags": [
+    "php",
+    "yii2",
+    "rest-api",
+    "sqlite"
+  ],
+  "ai_type": "utility",
+  "resources": {
+    "cpu": "0.5",
+    "memory": "512M"
+  },
+  "version": "1.0.0",
+  "created_at": "2026-11-28"
+}
