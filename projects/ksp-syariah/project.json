@@ -1,0 +1,18 @@
+{
+  "slug": "ksp-syariah",
+  "title": "KSP Syariah — Penatausahaan Koperasi Simpan Pinjam",
+  "description": "Aplikasi koperasi simpan pinjam syariah karyawan: pinjaman berjenjang, potongan gaji, pembukuan otomatis, laporan keuangan lengkap, SHU, dan pengawasan. Demo dengan data dummy.",
+  "repo_url": "https://github.com/perdard-wq/ksp-syariah-demo",
+  "commit_sha": "ac7c6b709ce43574931c724eeccafb9551c95c45",
+  "internal_port": 3000,
+  "author": {
+    "name": "perdard-wq",
+    "github": "perdard-wq",
+    "avatar": "https://github.com/perdard-wq.png"
+  },
+  "tags": ["nextjs", "postgresql", "koperasi", "akuntansi", "syariah"],
+  "ai_type": "ai-assisted-build",
+  "resources": { "cpu": "0.5", "memory": "512M" },
+  "version": "1.0.0",
+  "created_at": "2026-12-02"
+}
