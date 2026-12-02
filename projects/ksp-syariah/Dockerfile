@@ -25,9 +25,12 @@ RUN npm ci --no-audit --no-fund && \
 FROM node:22-alpine AS runner
 RUN apk add --no-cache openssl tzdata
 WORKDIR /app
+# basePath WAJIB juga ada saat server berjalan: `next start` membaca ulang next.config saat menyala
 ENV NODE_ENV=production \
     NEXT_TELEMETRY_DISABLED=1 \
     CHECKPOINT_DISABLE=1 \
+    NEXT_PUBLIC_BASE_PATH=/ksp-syariah \
+    NEXT_PUBLIC_DEMO_MODE=1 \
     TZ=Asia/Jakarta
 COPY --from=builder --chown=node:node /app /app
 USER node
