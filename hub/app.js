@@ -10,7 +10,8 @@ const filterChips = document.getElementById('filterChips');
 
 async function loadProjects() {
   try {
-    const res = await fetch('projects.json');
+    // no-cache: selalu validasi ke server agar proyek baru langsung tampil setelah deploy
+    const res = await fetch('projects.json', { cache: 'no-cache' });
     if (!res.ok) throw new Error('Gagal memuat katalog');
     allProjects = await res.json();
     render();
