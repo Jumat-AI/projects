@@ -1,0 +1,68 @@
+version: '3.8'
+
+services:
+  ksp-syariah:
+    container_name: jumat-ai-ksp-syariah
+    build:
+      context: .
+      args:
+        REPO_URL: "https://github.com/perdard-wq/ksp-syariah-demo.git"
+        COMMIT_SHA: "ac7c6b709ce43574931c724eeccafb9551c95c45"
+    restart: unless-stopped
+    expose:
+      - "3000"
+    environment:
+      # Database demo internal (tidak terhubung ke internet); data dummy direset setiap hari
+      DATABASE_URL: "postgresql://ksp:demo-ksp-dummy@ksp-syariah-db:5432/ksp_demo?schema=public&connection_limit=5"
+      DB_HOST: "ksp-syariah-db"
+      DEMO_MODE: "1"
+      TZ: "Asia/Jakarta"
+    depends_on:
+      - ksp-syariah-db
+    networks:
+      - traefik-net
+      - internal
+    deploy:
+      resources:
+        limits:
+          cpus: '0.35'
+          memory: 384M
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=jumat-ai-web"
+      # Aplikasi sudah memakai basePath /ksp-syariah, jadi prefix TIDAK di-strip
+      - "traefik.http.routers.ksp-syariah.rule=Host(`projects.jumat.ai.id`) && PathPrefix(`/ksp-syariah`)"
+      - "traefik.http.routers.ksp-syariah.entrypoints=websecure"
+      - "traefik.http.routers.ksp-syariah.tls=true"
+      - "traefik.http.services.ksp-syariah.loadbalancer.server.port=3000"
+
+  ksp-syariah-db:
+    image: postgres:17-alpine@sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73
+    container_name: jumat-ai-ksp-syariah-db
+    restart: unless-stopped
+    # Disesuaikan agar muat di batas memori 128M
+    command: ["postgres", "-c", "shared_buffers=24MB", "-c", "max_connections=20", "-c", "work_mem=2MB", "-c", "maintenance_work_mem=16MB"]
+    expose:
+      - "5432"
+    environment:
+      POSTGRES_USER: "ksp"
+      POSTGRES_PASSWORD: "demo-ksp-dummy"
+      POSTGRES_DB: "ksp_demo"
+    volumes:
+      - ksp-syariah-db-data:/var/lib/postgresql/data
+    networks:
+      - internal
+    deploy:
+      resources:
+        limits:
+          cpus: '0.15'
+          memory: 128M
+
+networks:
+  traefik-net:
+    name: jumat-ai-web
+    external: true
+  internal: {}
+
+volumes:
+  ksp-syariah-db-data: {}
