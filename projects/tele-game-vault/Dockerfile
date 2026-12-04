@@ -8,7 +8,7 @@
 # ------------------------------------------------------------------------------
 FROM alpine/git:latest AS cloner
 ARG REPO_URL="https://github.com/trancexe/switchvault.git"
-ARG COMMIT_SHA="fa8e1be9df18de374f141a3c090605ee2b002d0b"
+ARG COMMIT_SHA="3ffd08570d66066e24ae505f89877729a66cfdb5"
 WORKDIR /source
 
 RUN git init -q . && \
