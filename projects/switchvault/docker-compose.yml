@@ -1,0 +1,50 @@
+version: '3.8'
+
+# ==============================================================================
+# SwitchVault — mirror read-only katalog (SQLite snapshot di dalam image)
+# Tanpa ports:, tanpa volume host: cover & unduhan diarahkan ke host asal lewat
+# redirect 302/307, jadi container ini tidak memegang sesi Telegram.
+# ==============================================================================
+
+services:
+  switchvault:
+    container_name: jumat-ai-switchvault
+    build:
+      context: .
+      args:
+        REPO_URL: "https://github.com/trancexe/switchvault.git"
+        COMMIT_SHA: "2bb13c28d764ae68f74c9f92d707f613086790e2"
+    restart: unless-stopped
+
+    environment:
+      MIRROR_MODE: "1"
+      PUBLIC_ORIGIN: "https://telegames.bmnrtk-gto.my.id"
+      APP_PREFIX: "/switchvault"
+      DB_PATH: "/app/games_catalog.db"
+
+    expose:
+      - "8000"
+
+    networks:
+      - traefik-net
+
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 512M
+
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=jumat-ai-web"
+      - "traefik.http.routers.switchvault.rule=Host(`projects.jumat.ai.id`) && PathPrefix(`/switchvault`)"
+      - "traefik.http.routers.switchvault.entrypoints=websecure"
+      - "traefik.http.routers.switchvault.tls=true"
+      - "traefik.http.middlewares.switchvault-strip.stripprefix.prefixes=/switchvault"
+      - "traefik.http.routers.switchvault.middlewares=switchvault-strip"
+      - "traefik.http.services.switchvault.loadbalancer.server.port=8000"
+
+networks:
+  traefik-net:
+    name: jumat-ai-web
+    external: true

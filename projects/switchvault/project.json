@@ -1,0 +1,27 @@
+{
+  "slug": "switchvault",
+  "title": "SwitchVault",
+  "description": "Katalog game Nintendo Switch yang bisa dicari dan difilter: 5.900+ judul, 13.100 file, 22 TB metadata, lengkap dengan cover, paket multi-part, dan penanda update.",
+  "repo_url": "https://github.com/trancexe/switchvault",
+  "commit_sha": "2bb13c28d764ae68f74c9f92d707f613086790e2",
+  "internal_port": 8000,
+  "author": {
+    "name": "Ingga Pranata",
+    "github": "trancexe",
+    "avatar": "https://github.com/trancexe.png"
+  },
+  "tags": [
+    "python",
+    "fastapi",
+    "catalog",
+    "sqlite",
+    "nintendo-switch"
+  ],
+  "ai_type": "utility",
+  "resources": {
+    "cpu": "0.5",
+    "memory": "512M"
+  },
+  "version": "1.0.0",
+  "created_at": "2026-12-04"
+}
