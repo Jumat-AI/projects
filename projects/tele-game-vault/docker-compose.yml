@@ -12,7 +12,7 @@ services:
     build:
       context: .
       args:
-        REPO_URL: "https://github.com/trancexe/switchvault.git"
+        REPO_URL: "https://github.com/trancexe/gametelevault.git"
         COMMIT_SHA: "a3c6bec9ed558e581f786018aa1110edea00fcb3"
     restart: unless-stopped
 

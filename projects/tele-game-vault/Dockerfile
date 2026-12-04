@@ -7,7 +7,7 @@
 # STAGE 1: Cloner — ambil kode tepat di COMMIT_SHA (40 karakter hex), bukan branch
 # ------------------------------------------------------------------------------
 FROM alpine/git:latest AS cloner
-ARG REPO_URL="https://github.com/trancexe/switchvault.git"
+ARG REPO_URL="https://github.com/trancexe/gametelevault.git"
 ARG COMMIT_SHA="a3c6bec9ed558e581f786018aa1110edea00fcb3"
 WORKDIR /source
 
