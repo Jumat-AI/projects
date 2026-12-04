@@ -13,7 +13,7 @@ services:
       context: .
       args:
         REPO_URL: "https://github.com/trancexe/switchvault.git"
-        COMMIT_SHA: "3ffd08570d66066e24ae505f89877729a66cfdb5"
+        COMMIT_SHA: "a3c6bec9ed558e581f786018aa1110edea00fcb3"
     restart: unless-stopped
 
     environment:
