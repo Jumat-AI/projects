@@ -1,5 +1,5 @@
 # ==============================================================================
-# SwitchVault — mirror katalog game Nintendo Switch untuk Jumat.AI
+# Tele Game Vault — mirror katalog game untuk Jumat.AI
 # Arsitektur multi-stage: kode dikunci ke satu commit, runtime Python slim.
 # ==============================================================================
 
@@ -8,7 +8,7 @@
 # ------------------------------------------------------------------------------
 FROM alpine/git:latest AS cloner
 ARG REPO_URL="https://github.com/trancexe/switchvault.git"
-ARG COMMIT_SHA="2bb13c28d764ae68f74c9f92d707f613086790e2"
+ARG COMMIT_SHA="fa8e1be9df18de374f141a3c090605ee2b002d0b"
 WORKDIR /source
 
 RUN git init -q . && \
@@ -29,7 +29,7 @@ ENV PYTHONUNBUFFERED=1 \
     PIP_NO_CACHE_DIR=1 \
     MIRROR_MODE=1 \
     PUBLIC_ORIGIN=https://telegames.bmnrtk-gto.my.id \
-    APP_PREFIX=/switchvault
+    APP_PREFIX=/tele-game-vault
 
 COPY --from=cloner /source /app
 
@@ -38,7 +38,7 @@ RUN pip install --no-cache-dir -r /app/requirements.txt
 RUN useradd -m -u 10001 appuser && chown -R appuser:appuser /app
 USER appuser
 
-# Hanya internal container — Traefik yang mengekspos lewat PathPrefix /switchvault
+# Hanya internal container — Traefik yang mengekspos lewat PathPrefix /tele-game-vault
 EXPOSE 8000
 
 HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \

@@ -1,9 +1,9 @@
 {
-  "slug": "switchvault",
-  "title": "SwitchVault",
-  "description": "Katalog game Nintendo Switch yang bisa dicari dan difilter: 5.900+ judul, 13.100 file, 22 TB metadata, lengkap dengan cover, paket multi-part, dan penanda update.",
+  "slug": "tele-game-vault",
+  "title": "Tele Game Vault",
+  "description": "Katalog game yang bisa dicari dan difilter: 5.900+ judul, 13.100 file, 22 TB metadata, lengkap dengan cover, paket multi-part, dan penanda update.",
   "repo_url": "https://github.com/trancexe/switchvault",
-  "commit_sha": "2bb13c28d764ae68f74c9f92d707f613086790e2",
+  "commit_sha": "fa8e1be9df18de374f141a3c090605ee2b002d0b",
   "internal_port": 8000,
   "author": {
     "name": "Ingga Pranata",
@@ -15,7 +15,7 @@
     "fastapi",
     "catalog",
     "sqlite",
-    "nintendo-switch"
+    "telegram"
   ],
   "ai_type": "utility",
   "resources": {

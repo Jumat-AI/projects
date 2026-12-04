@@ -1,25 +1,25 @@
 version: '3.8'
 
 # ==============================================================================
-# SwitchVault — mirror read-only katalog (SQLite snapshot di dalam image)
+# Tele Game Vault — mirror read-only katalog (SQLite snapshot di dalam image)
 # Tanpa ports:, tanpa volume host: cover & unduhan diarahkan ke host asal lewat
 # redirect 302/307, jadi container ini tidak memegang sesi Telegram.
 # ==============================================================================
 
 services:
-  switchvault:
-    container_name: jumat-ai-switchvault
+  tele-game-vault:
+    container_name: jumat-ai-tele-game-vault
     build:
       context: .
       args:
         REPO_URL: "https://github.com/trancexe/switchvault.git"
-        COMMIT_SHA: "2bb13c28d764ae68f74c9f92d707f613086790e2"
+        COMMIT_SHA: "fa8e1be9df18de374f141a3c090605ee2b002d0b"
     restart: unless-stopped
 
     environment:
       MIRROR_MODE: "1"
       PUBLIC_ORIGIN: "https://telegames.bmnrtk-gto.my.id"
-      APP_PREFIX: "/switchvault"
+      APP_PREFIX: "/tele-game-vault"
       DB_PATH: "/app/games_catalog.db"
 
     expose:
@@ -37,12 +37,12 @@ services:
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=jumat-ai-web"
-      - "traefik.http.routers.switchvault.rule=Host(`projects.jumat.ai.id`) && PathPrefix(`/switchvault`)"
-      - "traefik.http.routers.switchvault.entrypoints=websecure"
-      - "traefik.http.routers.switchvault.tls=true"
-      - "traefik.http.middlewares.switchvault-strip.stripprefix.prefixes=/switchvault"
-      - "traefik.http.routers.switchvault.middlewares=switchvault-strip"
-      - "traefik.http.services.switchvault.loadbalancer.server.port=8000"
+      - "traefik.http.routers.tele-game-vault.rule=Host(`projects.jumat.ai.id`) && PathPrefix(`/tele-game-vault`)"
+      - "traefik.http.routers.tele-game-vault.entrypoints=websecure"
+      - "traefik.http.routers.tele-game-vault.tls=true"
+      - "traefik.http.middlewares.tele-game-vault-strip.stripprefix.prefixes=/tele-game-vault"
+      - "traefik.http.routers.tele-game-vault.middlewares=tele-game-vault-strip"
+      - "traefik.http.services.tele-game-vault.loadbalancer.server.port=8000"
 
 networks:
   traefik-net:
