@@ -1,0 +1,50 @@
+version: '3.8'
+
+# ==============================================================================
+# Tele Game Vault — mirror read-only katalog (SQLite snapshot di dalam image)
+# Tanpa ports:, tanpa volume host: cover & unduhan diarahkan ke host asal lewat
+# redirect 302/307, jadi container ini tidak memegang sesi Telegram.
+# ==============================================================================
+
+services:
+  tele-game-vault:
+    container_name: jumat-ai-tele-game-vault
+    build:
+      context: .
+      args:
+        REPO_URL: "https://github.com/trancexe/gametelevault.git"
+        COMMIT_SHA: "a3c6bec9ed558e581f786018aa1110edea00fcb3"
+    restart: unless-stopped
+
+    environment:
+      MIRROR_MODE: "1"
+      PUBLIC_ORIGIN: "https://telegames.bmnrtk-gto.my.id"
+      APP_PREFIX: "/tele-game-vault"
+      DB_PATH: "/app/games_catalog.db"
+
+    expose:
+      - "8000"
+
+    networks:
+      - traefik-net
+
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 512M
+
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=jumat-ai-web"
+      - "traefik.http.routers.tele-game-vault.rule=Host(`projects.jumat.ai.id`) && PathPrefix(`/tele-game-vault`)"
+      - "traefik.http.routers.tele-game-vault.entrypoints=websecure"
+      - "traefik.http.routers.tele-game-vault.tls=true"
+      - "traefik.http.middlewares.tele-game-vault-strip.stripprefix.prefixes=/tele-game-vault"
+      - "traefik.http.routers.tele-game-vault.middlewares=tele-game-vault-strip"
+      - "traefik.http.services.tele-game-vault.loadbalancer.server.port=8000"
+
+networks:
+  traefik-net:
+    name: jumat-ai-web
+    external: true

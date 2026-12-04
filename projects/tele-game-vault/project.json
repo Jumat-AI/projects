@@ -1,0 +1,27 @@
+{
+  "slug": "tele-game-vault",
+  "title": "Tele Game Vault",
+  "description": "Katalog game yang bisa dicari dan difilter: 5.900+ judul, 13.100 file, 22 TB metadata, lengkap dengan cover, paket multi-part, dan penanda update.",
+  "repo_url": "https://github.com/trancexe/gametelevault",
+  "commit_sha": "a3c6bec9ed558e581f786018aa1110edea00fcb3",
+  "internal_port": 8000,
+  "author": {
+    "name": "Ingga Pranata",
+    "github": "trancexe",
+    "avatar": "https://github.com/trancexe.png"
+  },
+  "tags": [
+    "python",
+    "fastapi",
+    "catalog",
+    "sqlite",
+    "telegram"
+  ],
+  "ai_type": "utility",
+  "resources": {
+    "cpu": "0.5",
+    "memory": "512M"
+  },
+  "version": "1.0.0",
+  "created_at": "2026-12-04"
+}
