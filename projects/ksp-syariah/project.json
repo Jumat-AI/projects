@@ -3,7 +3,7 @@
   "title": "KSP Syariah — Penatausahaan Koperasi Simpan Pinjam",
   "description": "Aplikasi koperasi simpan pinjam syariah karyawan: pinjaman berjenjang dengan kuasa persetujuan, potongan gaji, pembukuan otomatis, laporan keuangan lengkap, SHU, kinerja koperasi dengan target, dan pengawasan. Demo dengan data dummy.",
   "repo_url": "https://github.com/perdard-wq/ksp-syariah-demo",
-  "commit_sha": "71dd91de06874741eaa88a5fffcb5eb5d0719860",
+  "commit_sha": "b74bc5c9db53da46467bafc615a72b2b056c49bf",
   "internal_port": 3000,
   "author": {
     "name": "perdard-wq",
