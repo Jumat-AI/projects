@@ -1,7 +1,7 @@
 # KSP Syariah (demo, data dummy) — dibangun dari commit yang dikunci, berjalan di /ksp-syariah
 FROM alpine/git:latest AS cloner
 ARG REPO_URL="https://github.com/perdard-wq/ksp-syariah-demo.git"
-ARG COMMIT_SHA="3c46d054ad76cf617d822993ed0a60ef5d5738e3"
+ARG COMMIT_SHA="5da77dd5ba6d45ff8b91209b7ae17f58909afb9c"
 WORKDIR /source
 RUN git init -q . && \
     git remote add origin "${REPO_URL}" && \
