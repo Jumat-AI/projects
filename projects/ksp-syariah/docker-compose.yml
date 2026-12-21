@@ -7,7 +7,7 @@ services:
       context: .
       args:
         REPO_URL: "https://github.com/perdard-wq/ksp-syariah-demo.git"
-        COMMIT_SHA: "5da77dd5ba6d45ff8b91209b7ae17f58909afb9c"
+        COMMIT_SHA: "7c09950fc33ada27671b8060b1cbbbad3f8fa64a"
     restart: unless-stopped
     expose:
       - "3000"
