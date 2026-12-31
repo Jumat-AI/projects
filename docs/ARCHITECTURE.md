@@ -192,5 +192,5 @@ Dengan konfigurasi ini:
 ## 7. 📋 Technical Debt & Pengembangan Mendatang
 
 Daftar pertimbangan arsitektur dan fitur yang ditangguhkan ke iterasi berikutnya (termasuk manajemen file kredensial mandiri kontributor ala *GitLab Secure Files*) dapat dilihat pada dokumen:
-👉 **[docs/TECHNICAL_DEBT.md](file:///D:/AI/project-jumat-ai/docs/TECHNICAL_DEBT.md)**
+👉 **[docs/TECHNICAL_DEBT.md](TECHNICAL_DEBT.md)**
 

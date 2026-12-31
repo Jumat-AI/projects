@@ -22,7 +22,7 @@ Kebutuhan akan fitur serupa *GitLab Project Secure Files* muncul agar kontributo
 1. **Asymmetric Encryption (`age` / `SOPS`):**
    - Publikasikan Public Key resmi Jumat.AI di repositori (`docs/jumat-ai.pub`).
    - Kontributor mengenkripsi file `.env` lokal menjadi `.env.enc` dan meng-commitnya ke dalam PR.
-   - Workflow GitHub Actions ([`deploy.yml`](file:///D:/AI/project-jumat-ai/.github/workflows/deploy.yml)) otomatis men-dekripsi `.env.enc` menjadi `.env` di server menggunakan Private Key rahasia yang tersimpan di GitHub Secrets.
+   - Workflow GitHub Actions ([`deploy.yml`](../.github/workflows/deploy.yml)) otomatis men-dekripsi `.env.enc` menjadi `.env` di server menggunakan Private Key rahasia yang tersimpan di GitHub Secrets.
 2. **Alternatif Managed Secret Engine:**
    - Evaluasi penggunaan open-source secret manager seperti **Infisical** atau **Doppler** jika skala proyek melebihi puluhan kontributor aktif.
 
